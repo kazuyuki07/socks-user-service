@@ -8,7 +8,7 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import su.yuk1chan.userservice.dto.PagedResponse;
 import su.yuk1chan.userservice.dto.UserPatchDTO;
-import su.yuk1chan.userservice.enums.ProducerSort;
+import su.yuk1chan.userservice.enums.UserSort;
 import su.yuk1chan.userservice.enums.Status;
 import su.yuk1chan.userservice.exceptions.NotFoundException;
 import su.yuk1chan.userservice.mapper.UserMapper;
@@ -28,13 +28,14 @@ public class UserService {
     private final UserMapper userMapper;
 
     public User addUser(UserDTO userDTO) {
-        User user = userMapper.userDTOtoUser(userDTO);
-
-        return userRepository.save(user);
+        return userRepository.save(userMapper.userDTOtoUser(userDTO));
     }
 
     public void deleteUser(Long id) {
-        userRepository.deleteById(id);
+        User foundUser = userRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Не найден пользователь id: " + id));
+
+        userRepository.delete(foundUser);
     }
 
     public PagedResponse<UserDTO> getUsers(
@@ -54,7 +55,7 @@ public class UserService {
             Long roleId,
             String sort
     ) {
-        Specification<User> producersSpecification = Specification.where(
+        Specification<User> userSpecification = Specification.where(
                 UserSpecification.firstNameFilter(firstName)
                         .and(firstNamesFilter(firstNames))
                         .and(lastNameFilter(lastName))
@@ -69,13 +70,13 @@ public class UserService {
                         .and(roleIdFilter(roleId))
         );
 
-        ProducerSort producerSort = ProducerSort.of(sort);
+        UserSort userSort = UserSort.of(sort);
         Sort sorted = Sort.by(
-                producerSort.getDirection(),
-                producerSort.getEntityValue()
+                userSort.getDirection(),
+                userSort.getEntityValue()
         );
 
-        Page<User> producers = userRepository.findAll(producersSpecification,
+        Page<User> producers = userRepository.findAll(userSpecification,
                 PageRequest.of(page, size, sorted)
         );
 
@@ -84,20 +85,20 @@ public class UserService {
         );
     }
 
-    public User fullUpdateProducer(Long id, UserDTO updatedUser) {
+    public User fullUpdateUser(Long id, UserDTO updatedUser) {
         User foundUser = userRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Не найден пользователь " + id));
 
-        userMapper.fullUpdateProducer(updatedUser, foundUser);
+        userMapper.fullUpdateUser(updatedUser, foundUser);
 
         return userRepository.save(foundUser);
     }
 
-    public User partUpdateProducer(Long id, UserPatchDTO patchedUser) {
+    public User partUpdateUser(Long id, UserPatchDTO patchedUser) {
         User foundUser = userRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Не найден пользователь " + id));
 
-        userMapper.patchProducerUpdate(patchedUser, foundUser);
+        userMapper.patchUpdateUser(patchedUser, foundUser);
 
         return userRepository.save(foundUser);
     }

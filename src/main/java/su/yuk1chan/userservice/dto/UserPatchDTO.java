@@ -15,5 +15,5 @@ public class UserPatchDTO {
     private String phoneNumber;
     private String email;
     private Status status;
-    private RoleDTO roleDTO;
+    private RoleDTO role;
 }

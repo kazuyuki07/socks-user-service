@@ -6,7 +6,7 @@ import org.springframework.data.domain.Sort;
 import java.util.stream.Stream;
 
 @Getter
-public enum ProducerSort {
+public enum UserSort {
     FIRST_NAME_ASC("first_name", "firstName"),
     FIRST_NAME_DESC("-first_name", "firstName"),
     LAST_NAME_ASC("last_name", "lastName"),
@@ -14,20 +14,22 @@ public enum ProducerSort {
     COMPANY_ASC("company", "company"),
     COMPANY_DESC("-company", "company"),
     STATUS_ASC("status", "status"),
-    STATUS_DESC("-status", "status");
+    STATUS_DESC("-status", "status"),
+    ROLE_ASC("name", "name"),
+    ROLE_DESC("-name", "name");
 
     private final String requestValue;
     private final String entityValue;
     private final Sort.Direction direction;
 
-    ProducerSort(String requestValue, String entityValue) {
+    UserSort(String requestValue, String entityValue) {
         this.requestValue = requestValue;
         this.entityValue = entityValue;
         this.direction = requestValue.startsWith("-") ? Sort.Direction.DESC : Sort.Direction.ASC;
     }
 
-    public static ProducerSort of(String requestValue) {
-        return Stream.of(ProducerSort.values())
+    public static UserSort of(String requestValue) {
+        return Stream.of(UserSort.values())
                 .filter(e -> e.requestValue.equals(requestValue))
                 .findFirst()
                 .orElseThrow(() -> new IllegalArgumentException("Вид сортировки не найден"));

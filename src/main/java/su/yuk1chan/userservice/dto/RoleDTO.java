@@ -8,5 +8,6 @@ import lombok.*;
 @AllArgsConstructor
 @NoArgsConstructor
 public class RoleDTO {
-    private String role;
+    private String name;
+    private String description;
 }

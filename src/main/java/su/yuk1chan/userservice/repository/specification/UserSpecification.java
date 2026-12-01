@@ -174,6 +174,6 @@ public class UserSpecification {
 
     public static Specification<User> roleIdFilter(Long roleId) {
         return (root, _, builder) ->
-            roleId == null ? null : builder.equal(root.get("role").get("id"), roleId);
+            roleId == null ? null : builder.equal(root.get("name").get("id"), roleId);
     }
 }
