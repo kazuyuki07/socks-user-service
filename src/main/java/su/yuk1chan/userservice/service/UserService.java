@@ -27,17 +27,6 @@ public class UserService {
     private final UserRepository userRepository;
     private final UserMapper userMapper;
 
-    public User addUser(UserDTO userDTO) {
-        return userRepository.save(userMapper.userDTOtoUser(userDTO));
-    }
-
-    public void deleteUser(Long id) {
-        User foundUser = userRepository.findById(id)
-                .orElseThrow(() -> new NotFoundException("Не найден пользователь id: " + id));
-
-        userRepository.delete(foundUser);
-    }
-
     public PagedResponse<UserDTO> getUsers(
             Integer page,
             Integer size,
@@ -85,6 +74,10 @@ public class UserService {
         );
     }
 
+    public User addUser(UserDTO userDTO) {
+        return userRepository.save(userMapper.userDTOtoUser(userDTO));
+    }
+
     public User fullUpdateUser(Long id, UserDTO updatedUser) {
         User foundUser = userRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Не найден пользователь " + id));
@@ -101,5 +94,12 @@ public class UserService {
         userMapper.patchUpdateUser(patchedUser, foundUser);
 
         return userRepository.save(foundUser);
+    }
+
+    public void deleteUser(Long id) {
+        User foundUser = userRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Не найден пользователь id: " + id));
+
+        userRepository.delete(foundUser);
     }
 }

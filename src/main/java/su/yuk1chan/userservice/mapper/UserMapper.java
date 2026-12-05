@@ -12,8 +12,8 @@ import su.yuk1chan.userservice.entity.User;
 public interface UserMapper {
     UserDTO userToUserDTO(User user);
     User userDTOtoUser(UserDTO userDTO);
-    void fullUpdateUser(UserDTO producerDTO, @MappingTarget User user);
 
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
     void patchUpdateUser(UserPatchDTO producerPatchDTO, @MappingTarget User user);
+    void fullUpdateUser(UserDTO producerDTO, @MappingTarget User user);
 }

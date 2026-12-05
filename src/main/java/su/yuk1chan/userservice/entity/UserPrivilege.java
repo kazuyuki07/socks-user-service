@@ -23,7 +23,7 @@ public class UserPrivilege {
     @JoinColumn(name = "user_id")
     private User user;
 
-    @OneToMany(targetEntity = Privilege.class, fetch = FetchType.LAZY)
+    @ManyToMany(targetEntity = Privilege.class, fetch = FetchType.LAZY)
     @JoinColumn(name = "privilege_id")
     private List<Privilege> privileges;
 
