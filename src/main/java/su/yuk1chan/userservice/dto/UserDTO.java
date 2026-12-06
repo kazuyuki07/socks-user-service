@@ -11,6 +11,7 @@ import su.yuk1chan.userservice.enums.Status;
 public class UserDTO {
     private String firstName;
     private String lastName;
+    private String surname;
     private String company;
     private String phoneNumber;
     private String email;

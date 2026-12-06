@@ -6,8 +6,9 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
+import su.yuk1chan.userservice.dto.CreateUserDTO;
 import su.yuk1chan.userservice.dto.PagedResponse;
-import su.yuk1chan.userservice.dto.UserPatchDTO;
+import su.yuk1chan.userservice.dto.UserUpdateDTO;
 import su.yuk1chan.userservice.enums.UserSort;
 import su.yuk1chan.userservice.enums.Status;
 import su.yuk1chan.userservice.exceptions.NotFoundException;
@@ -26,6 +27,17 @@ import static su.yuk1chan.userservice.repository.specification.UserSpecification
 public class UserService {
     private final UserRepository userRepository;
     private final UserMapper userMapper;
+
+    public User addUser(CreateUserDTO createUserDTO) {
+        return userRepository.save(userMapper.createUserDTOtoUser(createUserDTO));
+    }
+
+    public void deleteUser(Long id) {
+        User foundUser = userRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Не найден пользователь id: " + id));
+
+        userRepository.delete(foundUser);
+    }
 
     public PagedResponse<UserDTO> getUsers(
             Integer page,
@@ -65,20 +77,16 @@ public class UserService {
                 userSort.getEntityValue()
         );
 
-        Page<User> producers = userRepository.findAll(userSpecification,
+        Page<User> users = userRepository.findAll(userSpecification,
                 PageRequest.of(page, size, sorted)
         );
 
-        return PagedResponse.from(producers
+        return PagedResponse.from(users
                 .map(userMapper::userToUserDTO)
         );
     }
 
-    public User addUser(UserDTO userDTO) {
-        return userRepository.save(userMapper.userDTOtoUser(userDTO));
-    }
-
-    public User fullUpdateUser(Long id, UserDTO updatedUser) {
+    public User fullUpdateUser(Long id, UserUpdateDTO updatedUser) {
         User foundUser = userRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Не найден пользователь " + id));
 
@@ -87,19 +95,12 @@ public class UserService {
         return userRepository.save(foundUser);
     }
 
-    public User partUpdateUser(Long id, UserPatchDTO patchedUser) {
+    public User partUpdateUser(Long id, UserUpdateDTO patchedUser) {
         User foundUser = userRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Не найден пользователь " + id));
 
         userMapper.patchUpdateUser(patchedUser, foundUser);
 
         return userRepository.save(foundUser);
-    }
-
-    public void deleteUser(Long id) {
-        User foundUser = userRepository.findById(id)
-                .orElseThrow(() -> new NotFoundException("Не найден пользователь id: " + id));
-
-        userRepository.delete(foundUser);
     }
 }

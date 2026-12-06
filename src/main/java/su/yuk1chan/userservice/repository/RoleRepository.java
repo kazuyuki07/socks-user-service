@@ -1,0 +1,15 @@
+package su.yuk1chan.userservice.repository;
+
+import org.mapstruct.Named;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+import su.yuk1chan.userservice.entity.Role;
+
+@Repository
+public interface RoleRepository extends JpaRepository<Role, Long> {
+
+    // For UserMapper, that set role using role id reference
+    @Override
+    @Named("roleFromId")
+    Role getReferenceById(Long id);
+}

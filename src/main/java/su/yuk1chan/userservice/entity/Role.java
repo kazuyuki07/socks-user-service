@@ -6,6 +6,7 @@ import org.jspecify.annotations.NonNull;
 
 import java.util.List;
 
+
 @Entity
 @Getter
 @Setter

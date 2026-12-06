@@ -3,5 +3,8 @@ databaseChangeLog:
       file: scripts/001_ddl_create_table.sql
       relativeToChangelogFile: true
   - include:
-      file: scripts/002_dml_create_table.sql
+      file: scripts/002_dml_create_roles.sql
+      relativeToChangelogFile: true
+  - include:
+      file: scripts/003_dml_setting_privileges.sql
       relativeToChangelogFile: true

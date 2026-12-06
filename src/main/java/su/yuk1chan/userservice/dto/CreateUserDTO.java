@@ -8,12 +8,13 @@ import su.yuk1chan.userservice.enums.Status;
 @EqualsAndHashCode
 @AllArgsConstructor
 @NoArgsConstructor
-public class UserPatchDTO {
+public class CreateUserDTO {
     private String firstName;
     private String lastName;
+    private String surname;
     private String company;
     private String phoneNumber;
     private String email;
     private Status status;
-    private RoleDTO role;
+    private Long roleId;
 }

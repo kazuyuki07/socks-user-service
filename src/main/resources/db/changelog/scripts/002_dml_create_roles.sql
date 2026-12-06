@@ -1,3 +1,4 @@
+-- Privilege initializing
 INSERT INTO privilege (system_name, description)
 VALUES ('GET_USERS', 'Просмотр пользователя'),
        ('EDIT_USER', 'Изменение пользователя'),
@@ -19,6 +20,7 @@ VALUES ('GET_USERS', 'Просмотр пользователя'),
        ('DELETE_WAREHOUSE', 'Удаление склада');
 
 
+-- Role initializing
 INSERT INTO role (name, description)
 VALUES ('admin', 'Администратор'),
        ('user', 'Пользователь');

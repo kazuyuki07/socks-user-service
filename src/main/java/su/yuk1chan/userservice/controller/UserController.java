@@ -3,9 +3,10 @@ package su.yuk1chan.userservice.controller;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import su.yuk1chan.userservice.dto.CreateUserDTO;
 import su.yuk1chan.userservice.dto.PagedResponse;
 import su.yuk1chan.userservice.dto.UserDTO;
-import su.yuk1chan.userservice.dto.UserPatchDTO;
+import su.yuk1chan.userservice.dto.UserUpdateDTO;
 import su.yuk1chan.userservice.enums.Status;
 import su.yuk1chan.userservice.mapper.UserMapper;
 import su.yuk1chan.userservice.service.UserService;
@@ -21,8 +22,8 @@ public class UserController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public UserDTO addUser(@RequestBody UserDTO userDTO) {
-        return userMapper.userToUserDTO(userService.addUser(userDTO));
+    public UserDTO addUser(@RequestBody CreateUserDTO createUserDTO) {
+        return userMapper.userToUserDTO(userService.addUser(createUserDTO));
     }
 
     @DeleteMapping("/{userId}")
@@ -71,13 +72,13 @@ public class UserController {
 
     @PutMapping("/{userId}")
     @ResponseStatus(HttpStatus.OK)
-    public UserDTO fullUpdateUser(@PathVariable Long userId, @RequestBody UserDTO updatedUser) {
+    public UserDTO fullUpdateUser(@PathVariable Long userId, @RequestBody UserUpdateDTO updatedUser) {
         return userMapper.userToUserDTO(userService.fullUpdateUser(userId, updatedUser));
     }
 
     @PatchMapping("/{userId}")
     @ResponseStatus(HttpStatus.OK)
-    public UserDTO partUpdateUser(@PathVariable Long userId, @RequestBody UserPatchDTO patchedUser) {
+    public UserDTO partUpdateUser(@PathVariable Long userId, @RequestBody UserUpdateDTO patchedUser) {
         return userMapper.userToUserDTO(userService.partUpdateUser(userId, patchedUser));
     }
 }

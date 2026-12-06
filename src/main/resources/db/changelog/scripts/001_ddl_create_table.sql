@@ -1,5 +1,5 @@
 CREATE TABLE IF NOT EXISTS privilege (
-    id SERAIL PRIMARY KEY,
+    id SERIAL PRIMARY KEY,
     system_name VARCHAR(30) NOT NULL,
     description TEXT NOT NULL
 );
@@ -10,7 +10,7 @@ CREATE TABLE IF NOT EXISTS role (
     description TEXT NOT NULL
 );
 
-CREATE TABLE IF NOT EXISTS user (
+CREATE TABLE IF NOT EXISTS "user" (
     id SERIAL PRIMARY KEY,
     first_name VARCHAR(50) NOT NULL,
     last_name VARCHAR(50) NOT NULL,
@@ -26,11 +26,4 @@ CREATE TABLE IF NOT EXISTS role_privilege (
     id SERIAL PRIMARY KEY,
     role_id BIGINT REFERENCES role(id) NOT NULL,
     privilege_id BIGINT REFERENCES privilege(id) NOT NULL
-);
-
-CREATE TABLE IF NOT EXISTS user_privilege (
-    id SERIAL PRIMARY KEY,
-    user_id BIGINT REFERENCES user(id) NOT NULL ON DELETE CASCADE,
-    privilege_id BIGINT REFERENCES privilege(id) NOT NULL ON DELETE CASCADE,
-    granted BOOLEAN NOT NULL DEFAULT TRUE
 );
