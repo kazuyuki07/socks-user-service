@@ -3,9 +3,9 @@ spring:
     name: UserService
 
   datasource:
-    url: jdbc:postgresql://127.0.0.1:3432/user_service
-    username: postgres
-    password: root
+    url: ${DB_URI:jdbc:postgresql://127.0.0.1:3432/user_service}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:root}
     driver-class-name: org.postgresql.Driver
 
   liquibase:
