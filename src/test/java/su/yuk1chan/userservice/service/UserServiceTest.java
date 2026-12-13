@@ -19,7 +19,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
-@Transactional
 public class UserServiceTest {
     @Autowired
     private UserService userService;
@@ -39,6 +38,7 @@ public class UserServiceTest {
     }
 
     @Test
+    @Transactional
     void addUserSuccess() {
         CreateUserDTO dto = new CreateUserDTO(
                 "Ivan", "Ivanov", "Ivanovich", "Pineapple Corp.",
@@ -53,6 +53,7 @@ public class UserServiceTest {
     }
 
     @Test
+    @Transactional
     void deleteUserByIdSuccess() {
         User user = User.builder()
                 .firstName("Ivan")
@@ -67,12 +68,15 @@ public class UserServiceTest {
 
         userRepository.save(user);
 
+        assertTrue(userRepository.existsById(user.getId()));
+
         userService.deleteUserById(user.getId());
 
         assertFalse(userRepository.existsById(user.getId()));
     }
 
     @Test
+    @Transactional
     void deleteUserNotFoundUserByIdFail() {
         Long id = 1L;
         NotFoundException exception = assertThrows(NotFoundException.class, () ->
@@ -83,6 +87,7 @@ public class UserServiceTest {
     }
 
     @Test
+    @Transactional
     void fullUpdateUserSuccess() {
         User user = User.builder()
                 .firstName("Ivan")
@@ -118,6 +123,7 @@ public class UserServiceTest {
     }
 
     @Test
+    @Transactional
     void fullUpdateUserNotFoundUserFail() {
         Long id = 1L;
         UserUpdateDTO userUpdateDTO = new UserUpdateDTO(
@@ -138,6 +144,7 @@ public class UserServiceTest {
     }
 
     @Test
+    @Transactional
     void partUpdateUserSuccess() {
         User user = User.builder()
                 .firstName("Ivan")
@@ -161,6 +168,7 @@ public class UserServiceTest {
     }
 
     @Test
+    @Transactional
     void partUpdateUserNotFoundUserFail() {
         Long id = 1L;
         UserUpdateDTO userUpdateDTO = new UserUpdateDTO();

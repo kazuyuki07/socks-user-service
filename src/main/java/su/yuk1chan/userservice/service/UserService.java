@@ -6,6 +6,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import su.yuk1chan.userservice.dto.CreateUserDTO;
 import su.yuk1chan.userservice.dto.PagedResponse;
 import su.yuk1chan.userservice.dto.UserUpdateDTO;
@@ -28,10 +29,12 @@ public class UserService {
     private final UserRepository userRepository;
     private final UserMapper userMapper;
 
+    @Transactional
     public User addUser(CreateUserDTO createUserDTO) {
         return userRepository.save(userMapper.createUserDTOtoUser(createUserDTO));
     }
 
+    @Transactional
     public void deleteUserById(Long id) {
         User foundUser = userRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Не найден пользователь id: " + id));
@@ -86,6 +89,7 @@ public class UserService {
         );
     }
 
+    @Transactional
     public User fullUpdateUser(Long id, UserUpdateDTO updatedUser) {
         User foundUser = userRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Не найден пользователь " + id));
@@ -95,6 +99,7 @@ public class UserService {
         return userRepository.save(foundUser);
     }
 
+    @Transactional
     public User partUpdateUser(Long id, UserUpdateDTO patchedUser) {
         User foundUser = userRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Не найден пользователь " + id));

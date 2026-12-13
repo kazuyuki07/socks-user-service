@@ -16,17 +16,24 @@ public interface UserMapper {
     UserDTO userToUserDTO(User user);
 
     @Mapping(target = "role", source = "roleId", qualifiedByName = "roleFromId")
+    @Mapping(target = "id", ignore = true)
     User createUserDTOtoUser(CreateUserDTO createUserDTO);
 
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "role.id", ignore = true)
+    @Mapping(target = "role.privileges", ignore = true)
     User userDTOtoUser(UserDTO userDTO);
 
     @Mapping(target = "role", source = "roleId", qualifiedByName = "roleFromId")
+    @Mapping(target = "id", ignore = true)
     User userUpdateDTOtoUser(UserUpdateDTO userUpdateDTO);
 
-    @Mapping(target = "role", source = "roleId", qualifiedByName = "roleFromId")
-    void fullUpdateUser(UserUpdateDTO userDTO, @MappingTarget User user);
-
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
+    @Mapping(target = "id", ignore = true)
     @Mapping(target = "role", source = "roleId", qualifiedByName = "roleFromId")
     void patchUpdateUser(UserUpdateDTO userUpdateDTO, @MappingTarget User user);
+
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "role", source = "roleId", qualifiedByName = "roleFromId")
+    void fullUpdateUser(UserUpdateDTO userDTO, @MappingTarget User user);
 }
