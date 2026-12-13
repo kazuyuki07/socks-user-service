@@ -32,7 +32,7 @@ public class UserService {
         return userRepository.save(userMapper.createUserDTOtoUser(createUserDTO));
     }
 
-    public void deleteUser(Long id) {
+    public void deleteUserById(Long id) {
         User foundUser = userRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Не найден пользователь id: " + id));
 

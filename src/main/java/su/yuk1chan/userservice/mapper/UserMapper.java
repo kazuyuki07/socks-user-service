@@ -17,7 +17,11 @@ public interface UserMapper {
 
     @Mapping(target = "role", source = "roleId", qualifiedByName = "roleFromId")
     User createUserDTOtoUser(CreateUserDTO createUserDTO);
+
     User userDTOtoUser(UserDTO userDTO);
+
+    @Mapping(target = "role", source = "roleId", qualifiedByName = "roleFromId")
+    User userUpdateDTOtoUser(UserUpdateDTO userUpdateDTO);
 
     @Mapping(target = "role", source = "roleId", qualifiedByName = "roleFromId")
     void fullUpdateUser(UserUpdateDTO userDTO, @MappingTarget User user);
