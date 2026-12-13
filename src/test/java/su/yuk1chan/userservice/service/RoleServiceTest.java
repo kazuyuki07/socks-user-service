@@ -7,14 +7,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.transaction.annotation.Transactional;
 import su.yuk1chan.userservice.dto.RoleWithPrivilegesDTO;
-import su.yuk1chan.userservice.entity.Privilege;
 import su.yuk1chan.userservice.entity.Role;
 import su.yuk1chan.userservice.exceptions.NotFoundException;
 import su.yuk1chan.userservice.mapper.RoleMapper;
 import su.yuk1chan.userservice.repository.PrivilegeRepository;
 import su.yuk1chan.userservice.repository.RoleRepository;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
@@ -27,9 +25,6 @@ public class RoleServiceTest {
 
     @Autowired
     private RoleRepository roleRepository;
-
-    @Autowired
-    private PrivilegeRepository privilegeRepository;
 
     @Autowired
     private RoleMapper roleMapper;

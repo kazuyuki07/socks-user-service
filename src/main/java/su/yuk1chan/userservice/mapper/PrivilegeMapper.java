@@ -5,7 +5,6 @@ import su.yuk1chan.userservice.dto.PrivilegeDTO;
 import su.yuk1chan.userservice.entity.Privilege;
 import su.yuk1chan.userservice.repository.PrivilegeRepository;
 
-import java.util.List;
 
 @Mapper(
         componentModel = "spring",
