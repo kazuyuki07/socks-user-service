@@ -3,13 +3,11 @@ package su.yuk1chan.userservice.mapper;
 import org.mapstruct.*;
 import su.yuk1chan.userservice.dto.PrivilegeDTO;
 import su.yuk1chan.userservice.entity.Privilege;
-import su.yuk1chan.userservice.repository.PrivilegeRepository;
 
 
 @Mapper(
         componentModel = "spring",
-        builder = @Builder(disableBuilder = true),
-        uses = PrivilegeRepository.class
+        builder = @Builder(disableBuilder = true)
 )
 public interface PrivilegeMapper {
 

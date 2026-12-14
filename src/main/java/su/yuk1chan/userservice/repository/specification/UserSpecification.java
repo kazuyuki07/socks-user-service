@@ -69,7 +69,7 @@ public class UserSpecification {
         return (root, _, builder) ->
                 (lastName == null || lastName.isEmpty()) ? null : builder.like(
                         builder.lower(root.get("lastName")),
-                        "%" + lastName.toLowerCase() + "%"
+                        "%" + lastName.trim().toLowerCase() + "%"
                 );
     }
 

@@ -8,6 +8,7 @@ import su.yuk1chan.userservice.enums.Status;
 @EqualsAndHashCode
 @AllArgsConstructor
 @NoArgsConstructor
+@ToString
 public class UserDTO {
     private String firstName;
     private String lastName;

@@ -42,14 +42,14 @@ public class RoleService {
     @Transactional
     public void deleteRoleById(Long id) {
         Role foundRole = roleRepository.findById(id)
-                .orElseThrow(() -> new NotFoundException("Не найден роль id: " + id));
+                .orElseThrow(() -> new NotFoundException("Не найдена роль id: " + id));
         roleRepository.delete(foundRole);
     }
 
     @Transactional
     public Role fullUpdateRole(Long id, RoleWithPrivilegesDTO roleWithPrivilegesDTO) {
         Role foundRole = roleRepository.findById(id)
-                .orElseThrow(() -> new NotFoundException("Не найден роль id: " + id));
+                .orElseThrow(() -> new NotFoundException("Не найдена роль id: " + id));
 
         roleMapper.fullUpdateRole(roleWithPrivilegesDTO, foundRole);
 
@@ -59,7 +59,7 @@ public class RoleService {
     @Transactional
     public Role partUpdateRole(Long id, RoleWithPrivilegesDTO roleWithPrivilegesDTO) {
         Role foundRole = roleRepository.findById(id)
-                .orElseThrow(() -> new NotFoundException("Не найден роль id: " + id));
+                .orElseThrow(() -> new NotFoundException("Не найдена роль id: " + id));
 
         roleMapper.patchUpdateRole(roleWithPrivilegesDTO, foundRole);
 

@@ -12,6 +12,7 @@ import java.util.List;
 
 @Repository
 public interface PrivilegeRepository extends JpaRepository<Privilege, Long> {
+    // * This method uses for making List<Privilege> from privilegeIds as Collection<Long>
     @Named("privilegesFromIds")
     @Query("SELECT p FROM Privilege p WHERE p.id in :privilegeIds")
     List<Privilege> findAllByIds(@Param("privilegeIds") Collection<Long> privilegeIds);

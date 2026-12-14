@@ -7,6 +7,7 @@ import lombok.*;
 @EqualsAndHashCode
 @AllArgsConstructor
 @NoArgsConstructor
+@ToString
 public class RoleDTO {
     private String name;
     private String description;

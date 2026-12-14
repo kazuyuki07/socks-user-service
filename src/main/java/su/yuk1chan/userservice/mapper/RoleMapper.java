@@ -20,6 +20,7 @@ public interface RoleMapper {
 
     RoleWithPrivilegesDTO roleToCreateRoleDTO(Role role);
 
+    // * By qualifiedByName privilege ids sets privileges as List<Privilege>
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "privileges", source = "privilegeIds", qualifiedByName = "privilegesFromIds")
     Role roleWithPrivilegesDTOtoRole(RoleWithPrivilegesDTO roleWithPrivilegesDTO);

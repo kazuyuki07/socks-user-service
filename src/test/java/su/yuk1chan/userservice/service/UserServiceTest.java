@@ -7,6 +7,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.transaction.annotation.Transactional;
 import su.yuk1chan.userservice.dto.CreateUserDTO;
+import su.yuk1chan.userservice.dto.PagedResponse;
+import su.yuk1chan.userservice.dto.UserDTO;
 import su.yuk1chan.userservice.dto.UserUpdateDTO;
 import su.yuk1chan.userservice.entity.User;
 import su.yuk1chan.userservice.enums.Status;
@@ -37,6 +39,32 @@ public class UserServiceTest {
         userRepository.deleteAll();
     }
 
+    private User buildTestUserIvan() {
+        return User.builder()
+                .firstName("Ivan")
+                .lastName("Ivanov")
+                .surname("Ivanovich")
+                .company("Pineapple Corp.")
+                .phoneNumber("+71234567890")
+                .email("ivanov123@mail.ru")
+                .status(Status.ACTIVE)
+                .role(roleRepository.getReferenceById(2L))
+                .build();
+    }
+
+    private User buildTestUserAlexey() {
+        return User.builder()
+                .firstName("Alexey")
+                .lastName("Alexeyev")
+                .surname("Alexeyevich")
+                .company("Cinnamon Corp.")
+                .phoneNumber("+79991234567")
+                .email("alexeyev123@mail.ru")
+                .status(Status.BLOCK)
+                .role(roleRepository.getReferenceById(2L))
+                .build();
+    }
+
     @Test
     @Transactional
     void addUserSuccess() {
@@ -55,17 +83,7 @@ public class UserServiceTest {
     @Test
     @Transactional
     void deleteUserByIdSuccess() {
-        User user = User.builder()
-                .firstName("Ivan")
-                .lastName("Ivanov")
-                .surname("Ivanovich")
-                .company("Pineapple Corp.")
-                .phoneNumber("+71234567890")
-                .email("ivanov123@mail.ru")
-                .status(Status.ACTIVE)
-                .role(roleRepository.getReferenceById(2L))
-                .build();
-
+        User user = buildTestUserIvan();
         userRepository.save(user);
 
         assertTrue(userRepository.existsById(user.getId()));
@@ -89,17 +107,7 @@ public class UserServiceTest {
     @Test
     @Transactional
     void fullUpdateUserSuccess() {
-        User user = User.builder()
-                .firstName("Ivan")
-                .lastName("Ivanov")
-                .surname("Ivanovich")
-                .company("Pineapple Corp.")
-                .phoneNumber("+71234567890")
-                .email("ivanov123@mail.ru")
-                .status(Status.ACTIVE)
-                .role(roleRepository.getReferenceById(2L))
-                .build();
-
+        User user = buildTestUserIvan();
         userRepository.save(user);
 
         UserUpdateDTO userUpdateDTO = new UserUpdateDTO(
@@ -146,17 +154,7 @@ public class UserServiceTest {
     @Test
     @Transactional
     void partUpdateUserSuccess() {
-        User user = User.builder()
-                .firstName("Ivan")
-                .lastName("Ivanov")
-                .surname("Ivanovich")
-                .company("Pineapple Corp.")
-                .phoneNumber("+71234567890")
-                .email("ivanov123@mail.ru")
-                .status(Status.ACTIVE)
-                .role(roleRepository.getReferenceById(2L))
-                .build();
-
+        User user = buildTestUserIvan();
         userRepository.save(user);
 
         UserUpdateDTO userUpdateDTO = new UserUpdateDTO();
@@ -181,5 +179,43 @@ public class UserServiceTest {
         assertEquals("Не найден пользователь " + id, exception.getMessage());
     }
 
-    // ...
+    @Test
+    @Transactional
+    void getUserSuccess() {
+        User user = buildTestUserIvan();
+        User user1 = buildTestUserAlexey();
+        userRepository.save(user);
+        userRepository.save(user1);
+
+        PagedResponse<UserDTO> result = userService.getUsers(
+                0, 10,
+                null, null,
+                null, null,
+                null, null,
+                null, null,
+                null, null,
+                null, null,
+                "-first_name"
+        );
+
+        assertThat(result.getContent().get(0)).isEqualTo(userMapper.userToUserDTO(user));
+        assertThat(result.getContent().get(1)).isEqualTo(userMapper.userToUserDTO(user1));
+    }
+
+    @Test
+    @Transactional
+    void getUserEmptySuccess() {
+        PagedResponse<UserDTO> result = userService.getUsers(
+                0, 10,
+                null, null,
+                null, null,
+                null, null,
+                null, null,
+                null, null,
+                null, 1L,
+                "-first_name"
+        );
+
+        assertThat(result.getTotalElements()).isEqualTo(0L);
+    }
 }
